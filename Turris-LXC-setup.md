@@ -35,7 +35,11 @@ ssh-keygen -C "root@CONTAINER-NAME (on Turris)"
 cat id_rsa.pub >> .ssh/authorized_keys
 ```
 
-Disable container's root authentication by password. Edit `/etc/ssh/sshd_config` and change the `PermitRootLogin` option to `without-password`.
+Disable container's root authentication by password. Edit `/etc/ssh/sshd_config` and change the `PermitRootLogin` option to `without-password` and restart the service.
+
+```bash
+/etc/init.d/sshd restart
+```
 
 * packages (to the top (sshd))
 * locales
