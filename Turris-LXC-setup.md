@@ -1,10 +1,10 @@
-# Overview
+# Turris LXC setup
 
 This page describes the setup of my Turris containers. It just describes the necessary steps to get the container with the desired services (Samba, DLNA server, git backup engine) up and running.
 
-# New container creation
+## New container creation
 
-# Initial setup
+## Initial setup
 
 * hostname
 * timezone
@@ -13,11 +13,10 @@ This page describes the setup of my Turris containers. It just describes the nec
 * locales
 * various other configs (prompt, vim, screen, ...)
 
-# Services
+## Services
 
-## Samba
+### Samba
 
-## DLNA server
+### DLNA server
 
-## Git backup
-
+### Git backup
