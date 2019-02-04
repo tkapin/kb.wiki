@@ -6,10 +6,38 @@ This page describes the setup of my Turris containers. It just describes the nec
 
 ## Initial setup
 
-* hostname
-* timezone
-* authentication / logging
-* packages
+### Hostname
+
+```bash
+hostname CONTAINER-NAME
+```
+
+where CONTAINER-NAME is the name of the container.
+
+### Timezone
+
+```bash
+dpkg-reconfigure tzdata
+```
+
+Select Europe -> Prague. The current timezone is set by the /etc/localtime readlink.
+
+```bash
+cat $(readlink -f /etc/localtime)
+```
+
+### SSH authentication
+
+Scp your public key to the container's `/root` and add it to authorized_keys. The `.ssh` directory doesn't exist yet, the simplest way to create it (with the right permissions) is to create keys for root:
+
+```bash
+ssh-keygen -C "root@CONTAINER-NAME (on Turris)"
+cat id_rsa.pub >> .ssh/authorized_keys
+```
+
+Disable container's root authentication by password. Edit `/etc/ssh/sshd_config` and change the `PermitRootLogin` option to `without-password`.
+
+* packages (to the top (sshd))
 * locales
 * various other configs (prompt, vim, screen, ...)
 
