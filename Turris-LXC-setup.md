@@ -20,7 +20,7 @@ where CONTAINER-NAME is the name of the container.
 dpkg-reconfigure tzdata
 ```
 
-Select Europe -> Prague. The current timezone is set by the /etc/localtime readlink.
+Select Europe -> Prague. The current timezone is set by the `/etc/localtime` symlink.
 
 ```bash
 cat $(readlink -f /etc/localtime)
