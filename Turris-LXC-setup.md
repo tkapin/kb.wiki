@@ -6,6 +6,12 @@ This page describes the setup of my Turris containers. It just describes the nec
 
 ## Initial setup
 
+### Set root password
+
+```bash
+passwd
+```
+
 ### Hostname
 
 ```bash
@@ -26,6 +32,12 @@ Select Europe -> Prague. The current timezone is set by the `/etc/localtime` sym
 cat $(readlink -f /etc/localtime)
 ```
 
+### Install packages
+
+```bash
+apt-get install man mc screen openssh-server
+```
+
 ### SSH authentication
 
 Scp your public key to the container's `/root` and add it to authorized_keys. The `.ssh` directory doesn't exist yet, the simplest way to create it (with the right permissions) is to create keys for root:
@@ -41,14 +53,20 @@ Disable container's root authentication by password. Edit `/etc/ssh/sshd_config`
 /etc/init.d/sshd restart
 ```
 
-* packages (to the top (sshd))
-* locales
-* various other configs (prompt, vim, screen, ...)
-
 ## Services
 
 ### Samba
 
+```bash
+apt-get install samba
+```
+
 ### DLNA server
+
+The setup of minidlna is pretty simple. Just install it and configure the location of the data. Unfortunately, it's not possible (as of Feb 2019) to update the icon of the DLNA server without recompiling it from sources.
+
+```bash
+apt-get install minidlna
+```
 
 ### Git backup
