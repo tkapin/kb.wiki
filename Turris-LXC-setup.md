@@ -15,10 +15,12 @@ passwd
 ### Hostname
 
 ```bash
-hostname CONTAINER-NAME
+echo CONTAINER-NAME > /etc/hostname
 ```
 
-where CONTAINER-NAME is the name of the container.
+where `CONTAINER-NAME` is the name of the container.
+
+Note: setting the hostname only by running `hostname CONTAINER-NAME` is not enough as it's effective only to the next reboot.
 
 ### Timezone
 
