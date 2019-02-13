@@ -57,9 +57,58 @@ Disable container's root authentication by password. Edit `/etc/ssh/sshd_config`
 
 ### Samba
 
+Samba will be set up so that it requires authentication, but the main share is storing files as `nobody:nogroup`.
+
 ```bash
 apt-get install samba
 ```
+
+#### Config file - smb.conf
+
+The config file contains only items that are not default per `smb.conf` man page.
+
+```bash
+man smb.conf
+```
+
+The main config is at `/etc/samba/smb.conf`.
+
+Backup this config first:
+
+```bash
+cp /etc/samba/smb.conf /etc/samba/smb.conf.orig
+```
+
+Then replace the config with the content below. Only options with non-default values are set.
+
+```txt
+[global]
+    netbios name = servicebox
+    workgroup = WORKGROUP
+    server string = Turris Omnia
+    log file = /var/log/samba/%m.log
+    log level = 3
+
+[share]
+    path = /srv/samba/share
+    read only = no
+    create mask = 644
+    directory mask = 755
+    force user = nobody
+    force group = nogroup
+```
+
+#### Share on the filesystem
+
+Create the share corresponding to the `path` option in the `[share]` section above and set its ownership to `nobody:nogroup`. In case an attempt to write a file from the mounted Samba share on Windows fails, the problem is usually with the share permissions on the filesystem.
+
+```bash
+mkdir -p /srv/samba/share
+chown nobody:nogroup /srv/samba/share
+```
+
+
+
 
 ### DLNA server
 
