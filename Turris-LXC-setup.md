@@ -98,7 +98,13 @@ Then replace the config with the content below. Only options with non-default va
     force group = nogroup
 ```
 
-#### Share on the filesystem
+Restart the samba server to apply tyhe changes:
+
+```bash
+/etc/init.d/samba restart
+```
+
+#### Create the share on the filesystem
 
 Create the share corresponding to the `path` option in the `[share]` section above and set its ownership to `nobody:nogroup`. In case an attempt to write a file from the mounted Samba share on Windows fails, the problem is usually with the share permissions on the filesystem.
 
@@ -107,8 +113,24 @@ mkdir -p /srv/samba/share
 chown nobody:nogroup /srv/samba/share
 ```
 
+#### Create and add users
 
+Every Samba user has to have a corresponding system user account. These accounts don't have to have homes or shells set though.
 
+```bash
+useradd -M -s /bin/false USER
+smbpasswd -a USER
+```
+
+This will create user `USER` without home directory (`-M` option) and with `/bin/false` used as shell. The users don't have password set by default (see the exclamation mark in the password filed of `/etc/shadow`).
+
+The smbpasswd then creates the corresponding Samba user in the default database, which is stored at `/var/lib/samba/private/passdb.tdb`.
+
+To list users, use
+
+```bash
+pdbedit -L -v
+```
 
 ### DLNA server
 
