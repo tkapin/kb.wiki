@@ -1,6 +1,6 @@
 # User-specific button bar
 
-TC's configuration file locations are described on the [Finding the TC main config file](http://www.ghisler.ch/wiki/index.php/Finding_the_paths_of_Total_Commander_files#Finding_the_TC_main_config_file).
+TC's configuration file locations are described at [Finding the TC main config file](http://www.ghisler.ch/wiki/index.php/Finding_the_paths_of_Total_Commander_files#Finding_the_TC_main_config_file).
 
 The user-specific configuration file is installed into `%APPDATA%\Ghiser\wincmd.ini`, but the default button bar is located at `C:\totalcmd\default.bar` an shared for all users.
 
