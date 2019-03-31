@@ -95,7 +95,7 @@ Then replace the config with the content below. Only options with non-default va
     path = /srv/samba/share
     read only = no
     create mask = 644
-    directory mask = 755
+    directory mask = 775
     force user = nobody
     force group = nogroup
 ```
