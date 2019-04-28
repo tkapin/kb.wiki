@@ -142,4 +142,13 @@ The setup of minidlna is pretty simple. Just install it and configure the locati
 apt-get install minidlna
 ```
 
+The config is located at `/etc/minidlna.conf`. 
+
+The only parameter that needs to be updated is the notify interval that determines how often the DLNA server advertises itself over the network.
+
+```txt
+# SSDP notify interval, in seconds.
+notify_interval=60
+```
+
 ### Git backup
