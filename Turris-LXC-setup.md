@@ -136,7 +136,7 @@ pdbedit -L -v
 
 ### DLNA server
 
-The setup of minidlna is pretty simple. Just install it and configure the location of the data. Unfortunately, it's not possible (as of Feb 2019) to update the icon of the DLNA server without recompiling it from sources.
+The setup of `minidlna` is pretty simple. Just install it and configure the location of the data. Unfortunately, it's not possible (as of Feb 2019) to update the icon of the DLNA server without recompiling it from sources.
 
 ```bash
 apt-get install minidlna
@@ -144,11 +144,38 @@ apt-get install minidlna
 
 The config is located at `/etc/minidlna.conf`. 
 
-The only parameter that needs to be updated is the notify interval that determines how often the DLNA server advertises itself over the network.
+The parameter that needs to be updated is the notify interval that determines how often the DLNA server advertises itself over the network.
 
 ```txt
 # SSDP notify interval, in seconds.
 notify_interval=60
 ```
+
+To set up log levels for various subsystems, set
+
+```txt
+log_level=general=debug,artwork=warn,database=debug,inotify=debug,scanner=debug,metadata=debug,http=warn,ssdp=warn,tivo=warn
+```
+
+If systemd service definition is missing at `/etc/systemd/system/minidlna.service`, it can be defined (to prevent redirection to `/etc/init.d` scripts as
+
+```txt
+[Unit]
+Description=MiniDLNA is a DLNA/UPnP-AV server software
+After=syslog.target local-fs.target network.target
+
+[Service]
+User=minidlna
+Group=minidlna
+Type=forking
+ExecStart=/usr/sbin/minidlnad -f /etc/minidlna.conf
+
+[Install]
+WantedBy=multi-user.target
+```
+
+#### Troubleshooting
+
+In case the `minidlna` service doesn't start and there is no etry in the log file, verify that the directory where the case is located (usually `/var/cache/minidlna`) exists and is owned by `minidlna:minidlna`.
 
 ### Git backup
