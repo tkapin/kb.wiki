@@ -1,5 +1,7 @@
 # Git
 
+## Generic commands
+
 Git log (one liner)
 
     git log --graph --all --decorate --oneline
@@ -27,3 +29,12 @@ Create and checkout branch
 Push branch with upstream
 
     git push --set-upstream origin <branch-name>
+
+## Setting up a new forked repo (e.g., from dotnet)
+
+    gh repo clone <repo>
+    # set upstream to no-push
+    git remote set-url --push upstream no_push
+    # rename origin and upstream
+    git remote rename upstream dotnet
+    git remote rename origin tkapin
