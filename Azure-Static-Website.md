@@ -50,5 +50,7 @@ To host the static website with a custom domain with HTTPS support, the easiest 
 1. [Important] From the "Origin hostname" dropdown, select the "(Static website)" instead of the "(Blob)" optio 
 1. Create
 
+At this point, the static website will be accessible on the address specified in the "CDN endpoint" above (ending in `.azureedge.net`).
+
 # DNS Entry
 
