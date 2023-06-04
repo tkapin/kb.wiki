@@ -52,5 +52,19 @@ To host the static website with a custom domain with HTTPS support, the easiest 
 
 At this point, the static website will be accessible on the address specified in the "CDN endpoint name" above (ending in `.azureedge.net`).
 
-# DNS Entry
+# Custom DNS Entry
 
+Presuming you have the Azure DNS Zone with a custom domain supported, you can bind custom domain to your static website.
+
+1. Navigate to the Azure DNS zone resource you want to use
+1. Select "+ Record set" at the top
+1. Fill in the "Name" 
+1. Select "Type" to "CNAME" in the dropdown
+1. Select "Alias record set" to "Yes"
+1. Keep "Alias type" to "Azure resource"
+1. Keep (or select) the Azure subscription
+1. Set the "Azure resource" to the CDN entry created above
+1. Keep the TTL settings
+1. Click "OK"
+
+There will be two CNAME records created. One with the name just created and other one with a `cdnverify` prefix.
