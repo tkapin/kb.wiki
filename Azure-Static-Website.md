@@ -1,6 +1,6 @@
 This article describes creation of an Azure static website with a custom domain backed up by Azure DNS Zone and Azure CDN provided HTTPS certificates.
 
-# Azure Static Website
+# Create Azure static website
 
 Azure storage (v2) supports hosing a static website off of a blob storage.
 
