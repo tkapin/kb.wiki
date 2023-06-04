@@ -68,7 +68,7 @@ Presuming you have the Azure DNS Zone with a custom domain supported, you can bi
 1. Click "OK"
 
 There will be two CNAME records created. One with the name just created and other one with a `cdnverify` prefix.
-At this moment, the DNS record is set and it just needs to be associated with the CDN entry.
+At this moment, the DNS record is set and it just needs to be associated with CDN custom domain.
 
 # Create the CDN custom domain entry
 
