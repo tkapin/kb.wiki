@@ -38,7 +38,7 @@ The static website content is stored in the `$web` blob. To upload content to th
 az storage blob upload-batch --account-name $azStorageName -d '$web' -s $contentPath --pattern '*' --overwrite --validate-content --auth-mode login
 ```
 
-# CDN Entry
+# Create CDN Entry
 
 To host the static website with a custom domain with HTTPS support, the easiest way is to use Azure CDN to manage the SSL certificates.
 
@@ -52,7 +52,7 @@ To host the static website with a custom domain with HTTPS support, the easiest 
 
 At this point, the static website will be accessible on the address specified in the "CDN endpoint name" above (ending in `.azureedge.net`).
 
-# DNS Entry
+# Create DNS Record
 
 Presuming you have the Azure DNS Zone with a custom domain supported, you can bind custom domain to your static website.
 
