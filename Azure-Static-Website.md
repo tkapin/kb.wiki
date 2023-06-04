@@ -70,7 +70,7 @@ Presuming you have the Azure DNS Zone with a custom domain supported, you can bi
 There will be two CNAME records created. One with the name just created and other one with a `cdnverify` prefix.
 At this moment, the DNS record is set and it just needs to be associated with the CDN entry.
 
-# Set the custom domain for the CDN entry
+# Create the CDN custom domain entry
 
 1. Navigate to the CDN resource again
 1. Select the endpoint corresponding to your static website
