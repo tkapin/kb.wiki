@@ -2,9 +2,13 @@
 
 ## Generic commands
 
-Git log (one liner)
+Git log (A DOG)
 
-    git log --graph --all --decorate --oneline
+    git log --all --decorate --oneline --graph
+
+Git log (oneline with committer and relative date)
+
+    git log --all --decorate --format="%C(auto) %h %d %s %Cblue(%cn, %cr)%Creset" --graph
 
 Git create global alias
 
